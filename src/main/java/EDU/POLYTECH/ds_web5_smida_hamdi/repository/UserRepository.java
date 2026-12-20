@@ -1,0 +1,13 @@
+package EDU.POLYTECH.ds_web5_smida_hamdi.repository;
+
+import EDU.POLYTECH.ds_web5_smida_hamdi.entity.User;
+import org.springframework.data.repository.CrudRepository;
+
+import java.util.Optional;
+
+public interface UserRepository extends CrudRepository<User, Long> {
+
+    Optional<User> findByEmail(String email);
+
+    boolean existsByEmail(String email);
+}
